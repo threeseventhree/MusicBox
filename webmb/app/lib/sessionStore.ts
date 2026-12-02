@@ -9,7 +9,10 @@ export type Session = {
     expiresAt?: number
 }
 
-const redis = Redis.fromEnv()
+const redis = new Redis({
+    url: process.env.MUSICBOX_KV_REST_API_URL!,
+    token: process.env.MUSICBOX_KV_REST_API_TOKEN!,
+})
 function getKey(sessionID: string) {
     return `session:${sessionID}`
 }
